@@ -81,7 +81,13 @@ p{margin:0}
 .nav .btn{padding:9px 16px;font-size:13px;color:var(--paper)}
 .nav .btn:hover{color:var(--ink)}
 .nav .btn::after{display:none}
-.nav a.dr{font-weight:600;letter-spacing:.02em}
+.nav a.dr{display:inline-flex;align-items:center;gap:6px;font-weight:600;letter-spacing:.02em;white-space:nowrap}
+@media (min-width:921px) and (max-width:1120px){.mark span{display:none}}
+.nav a.dr svg{width:14px;height:14px;flex:none}
+.dr-tip{position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);padding:10px 14px;background:var(--ink);color:var(--paper);font-size:13px;font-weight:500;line-height:1.5;letter-spacing:0;text-align:center;opacity:0;visibility:hidden;transition:opacity .2s;pointer-events:none}
+.dr-tip small{display:block;font-size:12px;opacity:.8}
+.nav a.dr:hover .dr-tip,.nav a.dr:focus-visible .dr-tip{opacity:1;visibility:visible}
+@media (max-width:920px){.nav a.dr{flex-wrap:wrap}.dr-tip{position:static;transform:none;flex-basis:100%;padding:0;background:none;color:inherit;text-align:left;opacity:.75;visibility:visible}.nav a.dr:hover .dr-tip,.nav a.dr:focus-visible .dr-tip{opacity:.75}}
 .menu-t{display:none;background:none;border:1px solid var(--line);color:var(--ink);font:500 13px var(--f-sans);padding:8px 12px;cursor:pointer}
 @media (max-width:920px){
   .nav{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;align-items:flex-start;gap:4px;background:var(--paper);border-bottom:1px solid var(--line);padding:12px max(24px,env(safe-area-inset-right,0px)) 24px max(24px,env(safe-area-inset-left,0px))}
@@ -579,7 +585,7 @@ footer .r{text-align:right;font-family:var(--f-mono);font-size:11px;letter-spaci
       <a href="#record">트랙 레코드</a>
       <a href="#process">딜 프로세스</a>
       <a href="#leader">대표 인사</a>
-      <a class="dr" href="https://pinetree-dealroom.netlify.app/" target="_blank" rel="noopener" title="M&A 매물 브리핑 공간 (고객·직원 입구)">Deal Room</a>
+      <a class="dr" href="https://pinetree-dealroom.netlify.app/" target="_blank" rel="noopener" aria-describedby="drTip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Deal Room<span class="dr-tip" id="drTip" role="tooltip">초대코드 보유자 및 임직원 전용<small>Authorized Access Only</small></span></a>
       <a class="btn" href="#contact">비밀보장 상담</a>
     </nav>
   </div>
